@@ -41,14 +41,14 @@ async function board(id: string, title: string, rows: readonly string[], label:s
   body+=text(label,34,39,11,'#666b88',600)+text(title,34,68,21,'#263454',700);
   let y=92;
   for(const row of rows) for (const line of wrap(row,30)) {body+=text(line,34,y,13.5); y+=20;}
-  body+=text('▼が点滅したらクリック／Space',145,352,10,'#626f86');
+  body+=text('▼点滅中はステージのどこでもクリック／Space',145,352,10,'#626f86');
   await svg(id,body);
 }
 const show=(actor:string,x:number,y:number,scale=100,skin=actors[actor])=>({[`${actor}.show`]:{skin,x,y,scale}});
 const hide=(actor:string)=>({[`${actor}.hide`]:{}});
 const cast=()=>[show('Pura',-135,-110,9.5),show('Moko',135,-110,9.5)];
 const hideCast=()=>[hide('Pura'),hide('Moko')];
-const showAdvance=()=>show(advanceActor,220,-151);
+const showAdvance=()=>show(advanceActor,216,-151);
 const readBoard=()=>[...hideCast(),showAdvance(),...pacing.wait('Stage'),hide(advanceActor)];
 function say(lines: readonly (readonly string[])[]) {
   return [showAdvance(),...lines.flatMap(([speaker,line])=>
@@ -66,7 +66,7 @@ async function createStory() {
   await mkdir(path.join(storyRoot,'assets'),{recursive:true}); await mkdir(output,{recursive:true});
   art.PuraIdle={kind:'costume',target:'Pura',file:'assets/pura.png'};
   art.MokoIdle={kind:'costume',target:'Moko',file:'assets/moko.png'};
-  await svg(advanceActor,advanceArt,20,18,'costume',advanceActor);
+  await svg(advanceActor,advanceArt,30,26,'costume',advanceActor);
   actors[advanceActor]=advanceActor;
   const common={kamishibai:'4.0',controls:{keymaps:{production:{Space:'navigation.nextAction'}}},assets:art,actors};
   const documentFor=(scenes:Record<string,any[]>,backdrop:string)=>{
@@ -168,7 +168,7 @@ async function actorBase(base:Uint8Array) {
       blocks[`wait_${id}`]=block('kubohiroyaeditorguide_spriteAndWait',null,`save_${id}`,{TARGET:literal(g.target),SIDE:literal('bottom'),MESSAGE:literal(g.message),ACTION:literal(g.action)});
     }
     const costumes = [{name:asset,assetId,md5ext,dataFormat:png?'png':'svg',
-      rotationCenterX:name===advanceActor?10:art[asset].center?.[0]??(png?656:105),rotationCenterY:name===advanceActor?9:art[asset].center?.[1]??(png?599.5:31),
+      rotationCenterX:name===advanceActor?15:art[asset].center?.[0]??(png?656:105),rotationCenterY:name===advanceActor?13:art[asset].center?.[1]??(png?599.5:31),
       ...(png?{bitmapResolution:art[asset].center?1:2}:{})}];
     if (name==='LibraryExample') {
       const examples: Record<string,{file:string;width:number;height:number}> =
@@ -228,6 +228,7 @@ async function actorBase(base:Uint8Array) {
   project.targets.splice(1,0,project.targets.pop());
   project.extensions=[...new Set([...project.extensions,'kubohiroyaeditorguide'])];
   project.meta.agent='Plus Editor lessons / GitHub issue #724';
+  pacing.installClickHandlers(project.targets);
   files['project.json']=strToU8(JSON.stringify(project));return zipSync(files,{mtime:new Date(1980,0,1)});
 }
 

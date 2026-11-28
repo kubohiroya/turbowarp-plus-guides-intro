@@ -10,7 +10,7 @@ Scratchユーザー向けに、TurboWarp Plus Editorの操作を読んで試せ�
 
 ガイドをブラウザーで読むには、Node.js 24以上で `npm run preview` を実行し、http://127.0.0.1:8795/features/ を開きます。配布物をそのまま読むだけなら、依存のインストールは不要です。
 
-紙芝居を試すには、SB3をTurboWarp Plus Editorの「ファイル」→「SB3ファイルを開く…」で開きます。実行画面の引出しを表示して緑の旗を押し、分野または「はじめての8章」を選びます。文章やセリフは▼が点滅したらステージをクリックして進めます。Spaceでも進めます。各章は練習を含めて1〜3分が目安です。
+紙芝居を試すには、SB3をTurboWarp Plus Editorの「ファイル」→「SB3ファイルを開く…」で開きます。実行画面の引出しを表示して緑の旗を押し、分野または「はじめての8章」を選びます。文章やセリフは▼が点滅したらステージのどこでもクリックして進めます。Spaceでも進めます。各章は練習を含めて1〜3分が目安です。
 
 [Plus Editorを開く](https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja)
 

@@ -114,7 +114,7 @@ export async function createPlusLibrary(storyRoot: string, surface: Surface) {
     scenes[id] = [...clearSlots, {stage: skin}, hide('Pura'), hide('Moko'), ...actions];
   }
   await menu('menu', 'プラとモコのPlusエディター案内', '短い章を一つ選ぼう。途中の章から始められます。',
-    '▼が点滅したらステージをクリック。Spaceでも進めます。', [
+    '▼が点滅したらステージのどこでもクリック。Spaceでも進めます。', [
       ['第01章から順に見る', chapter(1)], ['はじめての8章', 'recommended'],
       ...topics.map((topic, i): [string, string] => [labels[i] + '（' + topic.chapters.length + '章）', 'topic_' + (i + 1)])
     ]);
@@ -163,7 +163,7 @@ export async function createPlusLibrary(storyRoot: string, surface: Surface) {
       ...say([['M', c.question], ['P', c.entry], ['P', c.example]], 'library_' + c.id),
       {goto: nextScene}];
     const practiceOptions = options(c.id + '_try', [['結果を見る', c.id + '_result'], ['この分野の章を選ぶ', 'topic_' + c.topic]], -40);
-    const practiceNote = c.guide ? 'Guideを飛ばすには、ステージに戻ってSpace。' : '操作例や練習が終わったら「結果を見る」。';
+    const practiceNote = c.guide ? '▼点滅中はステージのどこでもクリック／Space。' : '操作例や練習が終わったら「結果を見る」。';
     await svg(tryIt, backdrop(c.mode, tag, practiceNote) +
       '<rect x="16" y="89" width="448" height="95" rx="12" fill="white"/>' + resultText(c.practice, text) +
       (c.guide ? '' : practiceOptions.artwork));
