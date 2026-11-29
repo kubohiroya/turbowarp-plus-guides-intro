@@ -24,7 +24,7 @@ npm run prepare:app
 npm run build
 ```
 
-`prepare:app` は固定した公式AppベースのサイズとSHA-256を照合します。 `build` は公式App 4.0.21のbuilderを使って `docs/work/` にSB3、章の索引、生成記録を出力します。作品で使うGuideは対応Editorの組み込み機能です。
+`prepare:app` は固定した公式AppベースのサイズとSHA-256を照合します。 `build` は公式App 4.0.39のbuilderを使って `docs/work/` にSB3、章の索引、生成記録を出力します。作品で使うGuideは対応Editorの組み込み機能です。
 
 改訂版のクリック・Spaceでの進行とGuideを公開Editorで動作確認しました。[読み進め方の検証](verification/reader-pacing.json)
 
