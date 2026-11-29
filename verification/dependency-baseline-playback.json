@@ -1,0 +1,22 @@
+{
+  "ok": true,
+  "headless": true,
+  "editorRevision": "bccf1c0fcac5707351ea7c7a1f4c01008de4a352",
+  "artifact": {
+    "filename": "plus-library-4.0.sb3",
+    "bytes": 6610299,
+    "sha256": "87c1b0ac109a5da8eb2c157ab330cb8563a23e5646b5dbb3d00b7f7728ec8561"
+  },
+  "guideOutcome": {
+    "result": "unavailable",
+    "reason": "missing-target",
+    "searchTarget": false
+  },
+  "projectSource": "Local SB3 supplied to the published Editor",
+  "checks": [
+    "rendered canvas pixels show at least two source-defined blink transitions (ghost 0/80) while both actors are hidden",
+    "upper-left background, avatar, and Space each advance a single read; holding the pointer down does not skip",
+    "manual chapter practice uses the existing Guide unavailable fallback; compared separately with the base artifact",
+    "lower-right click advances while the cue is dimmed; blank clicks do not choose a menu item"
+  ]
+}
