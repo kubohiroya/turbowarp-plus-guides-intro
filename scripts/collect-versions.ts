@@ -1,0 +1,16 @@
+import {readFileSync,writeFileSync} from 'node:fs';
+import {resolve} from 'node:path';
+import {execFileSync} from 'node:child_process';
+const checkout=process.argv[2];
+if(!checkout) throw new Error('Usage: node scripts/collect-versions.ts EDITOR_CHECKOUT OUTPUT_JSON');
+const output=process.argv[3];
+if(!output) throw new Error('Specify output JSON');
+const git=(...args:string[])=>execFileSync('git',['-C',checkout,...args],{encoding:'utf8'}).trim();
+const revision=git('rev-parse','HEAD');
+const read=(path:string)=>JSON.parse(git('show',revision+':'+path));
+const pkg=read('package.json');
+const sources=read('site/source.json');
+const dependencies=Object.fromEntries(Object.entries({...pkg.dependencies,...pkg.devDependencies}).filter(([name])=>name.startsWith('@kubohiroya/')).sort(([a],[b])=>a<b?-1:a>b?1:0));
+const snapshot={scope:'Editor source pins only; deployed version not verified',revision,sources,dependencies};
+writeFileSync(resolve(output),JSON.stringify(snapshot,null,2)+'\n');
+console.log(revision+' '+Object.keys(dependencies).length+' package pins');

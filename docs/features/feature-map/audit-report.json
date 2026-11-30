@@ -1,0 +1,276 @@
+{
+  "scope": "Offline structural audit; missing evidence is not proof of missing implementation or documentation.",
+  "counts": {
+    "sections": 108,
+    "lessons": 56,
+    "implementationMappings": 27
+  },
+  "missingLesson": [
+    "screen/#debugger",
+    "sprites/#call-graph",
+    "blocks/#palette-add-extension",
+    "blocks/#copy-palette-groups",
+    "documents/#vscode",
+    "git/#external-changes",
+    "git/#folder-files",
+    "git/#connection-methods",
+    "git/#send-review",
+    "github/#starter",
+    "github/#agent",
+    "github/#commit-author",
+    "github/#push-without-connection",
+    "github/#check-project"
+  ],
+  "missingImplementationEvidence": [
+    "open/#start",
+    "open/#loading",
+    "open/#extensions",
+    "open/#review",
+    "open/#retry",
+    "open/#project-diagnostics",
+    "open/#project-catalog",
+    "screen/#menu-bar",
+    "screen/#plus-menu",
+    "screen/#ai-agents",
+    "screen/#file-menu",
+    "screen/#edit-menu",
+    "screen/#extension-controls",
+    "screen/#layout",
+    "sprites/#sprite-drawer",
+    "sprites/#sprite-tabs",
+    "sprites/#functions",
+    "sprites/#call-graph",
+    "sprites/#media-panes",
+    "sprites/#messages",
+    "sprites/#backdrop",
+    "stage/#stage-open",
+    "stage/#stage-menu",
+    "stage/#dock",
+    "workspace/#splitter",
+    "workspace/#split-panes",
+    "workspace/#multi-edit-view",
+    "workspace/#panel-popout",
+    "workspace/#detached-panels",
+    "workspace/#workspace-restore",
+    "blocks/#palette-search",
+    "blocks/#palette-size",
+    "blocks/#palette-order",
+    "blocks/#palette-popout",
+    "blocks/#delete-preview",
+    "blocks/#context-menu",
+    "blocks/#arrange",
+    "blocks/#copy-palette-groups",
+    "blocks/#script-selection",
+    "search/#project-search",
+    "search/#replace",
+    "documents/#documents",
+    "documents/#vscode",
+    "documents/#asset-preview",
+    "documents/#runtime",
+    "reuse/#bundle-assets",
+    "save/#save",
+    "save/#restore-points",
+    "save/#project-properties",
+    "save/#project-uri",
+    "save/#storage",
+    "save/#payload-formats",
+    "git/#sb3-toolchain",
+    "git/#open-remote",
+    "git/#external-changes",
+    "git/#folder-files",
+    "git/#local-git",
+    "git/#block-diff",
+    "git/#github-sync",
+    "git/#connection-methods",
+    "git/#pull-request-review",
+    "git/#send-review",
+    "github/#migrate",
+    "github/#starter",
+    "github/#flow",
+    "github/#agent",
+    "github/#issue",
+    "github/#branch",
+    "github/#edit",
+    "github/#commit",
+    "github/#commit-author",
+    "github/#push",
+    "github/#push-without-connection",
+    "github/#pull-request",
+    "github/#check-project",
+    "github/#merge",
+    "github/#release",
+    "github/#trouble",
+    "testing/#prepare",
+    "testing/#isolation",
+    "testing/#workflow",
+    "editor-guide/#targets",
+    "editor-guide/#results",
+    "editor-guide/#editing"
+  ],
+  "unmapped": [
+    {
+      "section": null,
+      "package": "turbowarp-plus-editor-pair-programming",
+      "entrypoint": "",
+      "symbol": "mountPairProgrammingControls",
+      "integration": "site/gui-integration/lib/tw-plus-pair-programming.ts",
+      "status": "documentation-review-needed"
+    },
+    {
+      "section": null,
+      "package": "turbowarp-plus-editor-pair-programming",
+      "entrypoint": "",
+      "symbol": "mountPairAccountControls",
+      "integration": "site/gui-integration/lib/tw-plus-pair-programming.ts",
+      "status": "documentation-review-needed"
+    }
+  ],
+  "packages": [
+    {
+      "package": "turbowarp-document-editor",
+      "sections": [
+        "documents/#yaml-tabs"
+      ],
+      "lessons": [
+        "文書とコードを並べて直す"
+      ],
+      "unmapped": []
+    },
+    {
+      "package": "turbowarp-extension-data-editor",
+      "sections": [
+        "documents/#forms"
+      ],
+      "lessons": [
+        "フォームで複雑な値を編集"
+      ],
+      "unmapped": []
+    },
+    {
+      "package": "turbowarp-extension-loader",
+      "sections": [
+        "save/#packager"
+      ],
+      "lessons": [
+        "作品の版を公開する",
+        "作品をSB3やHTMLで配る",
+        "文字にWebフォントを使う"
+      ],
+      "unmapped": []
+    },
+    {
+      "package": "turbowarp-plus-editor-code-views",
+      "sections": [
+        "blocks/#argument-text",
+        "blocks/#clean-up-comments",
+        "blocks/#palette",
+        "blocks/#palette-add-extension",
+        "blocks/#palette-groups",
+        "screen/#sprite-restore",
+        "screen/#target-undo",
+        "sprites/#variable-merge"
+      ],
+      "lessons": [
+        "コードとコメントを整える",
+        "パレットを使いやすくする",
+        "変数やリストを統合する",
+        "変数を共有する範囲を変える",
+        "必要なグループだけ表示",
+        "欲しいブロックを検索",
+        "長いセリフと数値を入力",
+        "間違えた編集を取り消す"
+      ],
+      "unmapped": []
+    },
+    {
+      "package": "turbowarp-plus-editor-fonts",
+      "sections": [
+        "sprites/#web-fonts"
+      ],
+      "lessons": [
+        "文字にWebフォントを使う"
+      ],
+      "unmapped": []
+    },
+    {
+      "package": "turbowarp-plus-editor-guide",
+      "sections": [
+        "editor-guide/#blocks",
+        "editor-guide/#try"
+      ],
+      "lessons": [
+        "案内付きの作品を作る",
+        "案内役がエディターに現れる"
+      ],
+      "unmapped": []
+    },
+    {
+      "package": "turbowarp-plus-editor-pair-programming",
+      "sections": [],
+      "lessons": [],
+      "unmapped": [
+        "mountPairProgrammingControls",
+        "mountPairAccountControls"
+      ]
+    },
+    {
+      "package": "turbowarp-plus-editor-project-model",
+      "sections": [
+        "search/#search-scope"
+      ],
+      "lessons": [
+        "作品全体から探す",
+        "変数やリストを統合する"
+      ],
+      "unmapped": []
+    },
+    {
+      "package": "turbowarp-plus-editor-sprite-panes",
+      "sections": [
+        "sprites/#variable-pane"
+      ],
+      "lessons": [
+        "変数とリストの値を見る"
+      ],
+      "unmapped": []
+    },
+    {
+      "package": "turbowarp-plus-editor-test",
+      "sections": [
+        "testing/#results",
+        "testing/#run"
+      ],
+      "lessons": [
+        "テスト失敗からコードへ戻る"
+      ],
+      "unmapped": []
+    },
+    {
+      "package": "turbowarp-plus-editor-workbench",
+      "sections": [
+        "blocks/#minimap",
+        "git/#project-folder",
+        "screen/#debugger",
+        "stage/#ime-keys",
+        "stage/#stage-controls"
+      ],
+      "lessons": [
+        "フォルダと外部編集を見る",
+        "作品をフォルダで管理",
+        "実行画面を好きな場所へ",
+        "長いコードを見渡す"
+      ],
+      "unmapped": []
+    },
+    {
+      "package": "turbowarp-script-transfer",
+      "sections": [
+        "reuse/#transfer"
+      ],
+      "lessons": [
+        "別作品へコードや背景を渡す"
+      ],
+      "unmapped": []
+    }
+  ]
+}

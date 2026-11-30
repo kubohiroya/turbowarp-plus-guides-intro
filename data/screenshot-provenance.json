@@ -1,0 +1,4 @@
+{
+  "scope": "Record only verified capture metadata: sha256, editorRevision, host, locale, capturedAt.",
+  "images": {}
+}

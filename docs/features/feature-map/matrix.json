@@ -1,0 +1,1561 @@
+{
+  "implementation": {
+    "scope": "Direct Editor integration evidence; not a complete implementation inventory or runtime verification.",
+    "editorSource": "https://github.com/kubohiroya/turbowarp-plus-editor",
+    "entries": [
+      {
+        "section": "screen/#target-undo",
+        "package": "turbowarp-plus-editor-code-views",
+        "entrypoint": "target-undo-history",
+        "symbol": "attachTargetUndoHistory",
+        "integration": "site/plus-integration.ts",
+        "status": "section-candidate"
+      },
+      {
+        "section": "screen/#sprite-restore",
+        "package": "turbowarp-plus-editor-code-views",
+        "entrypoint": "sprite-restore-history",
+        "symbol": "attachSpriteRestoreHistory",
+        "integration": "site/plus-integration.ts",
+        "status": "section-candidate"
+      },
+      {
+        "section": "sprites/#variable-merge",
+        "package": "turbowarp-plus-editor-code-views",
+        "entrypoint": "variable-merge",
+        "symbol": "attachVariableMerge",
+        "integration": "site/plus-integration.ts",
+        "status": "section-candidate"
+      },
+      {
+        "section": "blocks/#argument-text",
+        "package": "turbowarp-plus-editor-code-views",
+        "entrypoint": "block-argument-text",
+        "symbol": "installBlockArgumentText",
+        "integration": "site/plus-integration.ts",
+        "status": "section-candidate"
+      },
+      {
+        "section": "blocks/#argument-text",
+        "package": "turbowarp-plus-editor-code-views",
+        "entrypoint": "block-number-input",
+        "symbol": "installBlockNumberInput",
+        "integration": "site/plus-integration.ts",
+        "status": "section-candidate"
+      },
+      {
+        "section": "blocks/#clean-up-comments",
+        "package": "turbowarp-plus-editor-code-views",
+        "entrypoint": "clean-up-comments",
+        "symbol": "installCleanUpComments",
+        "integration": "site/plus-integration.ts",
+        "status": "section-candidate"
+      },
+      {
+        "section": "stage/#ime-keys",
+        "package": "turbowarp-plus-editor-workbench",
+        "entrypoint": "ime-key",
+        "symbol": "installImeKeyInput",
+        "integration": "site/plus-integration.ts",
+        "status": "section-candidate"
+      },
+      {
+        "section": "screen/#debugger",
+        "package": "turbowarp-plus-editor-workbench",
+        "entrypoint": "debugger-breakpoints",
+        "symbol": "attachBreakpointMenu",
+        "integration": "site/plus-integration.ts",
+        "status": "section-candidate"
+      },
+      {
+        "section": "blocks/#minimap",
+        "package": "turbowarp-plus-editor-workbench",
+        "entrypoint": "workspace-navigation",
+        "symbol": "attachWorkspaceNavigation",
+        "integration": "site/plus-integration.ts",
+        "status": "section-candidate"
+      },
+      {
+        "section": "stage/#stage-controls",
+        "package": "turbowarp-plus-editor-workbench",
+        "entrypoint": "stage-controls",
+        "symbol": "getStageControls",
+        "integration": "site/plus-integration.ts",
+        "status": "section-candidate"
+      },
+      {
+        "section": "documents/#yaml-tabs",
+        "package": "turbowarp-document-editor",
+        "entrypoint": "",
+        "symbol": "mountDocumentEditor",
+        "integration": "site/plus-integration.ts",
+        "status": "section-candidate"
+      },
+      {
+        "section": "documents/#forms",
+        "package": "turbowarp-extension-data-editor",
+        "entrypoint": "plus",
+        "symbol": "createPlusBlockEditor",
+        "integration": "site/plus-integration.ts",
+        "status": "section-candidate"
+      },
+      {
+        "section": "search/#search-scope",
+        "package": "turbowarp-plus-editor-project-model",
+        "entrypoint": "project-search-connections",
+        "symbol": "connectProjectSearchDocuments",
+        "integration": "site/plus-integration.ts",
+        "status": "section-candidate"
+      },
+      {
+        "section": "reuse/#transfer",
+        "package": "turbowarp-script-transfer",
+        "entrypoint": "",
+        "symbol": "attachScriptTransfer",
+        "integration": "site/plus-integration.ts",
+        "status": "section-candidate"
+      },
+      {
+        "section": "editor-guide/#try",
+        "package": "turbowarp-plus-editor-guide",
+        "entrypoint": "host",
+        "symbol": "attachEditorGuide",
+        "integration": "site/plus-integration.ts",
+        "status": "section-candidate"
+      },
+      {
+        "section": "editor-guide/#blocks",
+        "package": "turbowarp-plus-editor-guide",
+        "entrypoint": "host",
+        "symbol": "installGuideExtension",
+        "integration": "site/plus-integration.ts",
+        "status": "section-candidate"
+      },
+      {
+        "section": "sprites/#web-fonts",
+        "package": "turbowarp-plus-editor-fonts",
+        "entrypoint": "web-fonts",
+        "symbol": "webFontOwnsKeyEvent",
+        "integration": "site/plus-integration.ts",
+        "status": "section-candidate"
+      },
+      {
+        "section": "blocks/#palette",
+        "package": "turbowarp-plus-editor-code-views",
+        "entrypoint": "horizontal-block-palette",
+        "symbol": "createHorizontalBlockPalette",
+        "integration": "site/horizontal-block-palette/index.ts",
+        "status": "section-candidate"
+      },
+      {
+        "section": "blocks/#palette-groups",
+        "package": "turbowarp-plus-editor-code-views",
+        "entrypoint": "horizontal-block-palette",
+        "symbol": "connectPaletteVisibility",
+        "integration": "site/horizontal-block-palette/index.ts",
+        "status": "section-candidate"
+      },
+      {
+        "section": "blocks/#palette-add-extension",
+        "package": "turbowarp-plus-editor-code-views",
+        "entrypoint": "horizontal-block-palette",
+        "symbol": "createHorizontalBlockPalette",
+        "integration": "site/horizontal-block-palette/index.ts",
+        "status": "section-candidate"
+      },
+      {
+        "section": "sprites/#variable-pane",
+        "package": "turbowarp-plus-editor-sprite-panes",
+        "entrypoint": "sprite-properties",
+        "symbol": "SpritePropertiesPanel",
+        "integration": "site/gui-integration/lib/tw-sprite-properties-panel.tsx",
+        "status": "section-candidate"
+      },
+      {
+        "section": "git/#project-folder",
+        "package": "turbowarp-plus-editor-workbench",
+        "entrypoint": "project-folder-integration",
+        "symbol": "createProjectFolderIntegration",
+        "integration": "site/project-folder-host.ts",
+        "status": "section-candidate"
+      },
+      {
+        "section": "testing/#run",
+        "package": "turbowarp-plus-editor-test",
+        "entrypoint": "editor-host",
+        "symbol": "createTestRunEditor",
+        "integration": "site/test-run/editor.ts",
+        "status": "section-candidate"
+      },
+      {
+        "section": "testing/#results",
+        "package": "turbowarp-plus-editor-test",
+        "entrypoint": "editor-host",
+        "symbol": "createTestRunEditor",
+        "integration": "site/test-run/editor.ts",
+        "status": "section-candidate"
+      },
+      {
+        "section": "save/#packager",
+        "package": "turbowarp-extension-loader",
+        "entrypoint": "packager-handoff",
+        "symbol": "createProjectPackager",
+        "integration": "site/packager/handoff.ts",
+        "status": "section-candidate"
+      },
+      {
+        "section": null,
+        "package": "turbowarp-plus-editor-pair-programming",
+        "entrypoint": "",
+        "symbol": "mountPairProgrammingControls",
+        "integration": "site/gui-integration/lib/tw-plus-pair-programming.ts",
+        "status": "documentation-review-needed"
+      },
+      {
+        "section": null,
+        "package": "turbowarp-plus-editor-pair-programming",
+        "entrypoint": "",
+        "symbol": "mountPairAccountControls",
+        "integration": "site/gui-integration/lib/tw-plus-pair-programming.ts",
+        "status": "documentation-review-needed"
+      }
+    ]
+  },
+  "scope": "Structural correspondence only; implementation and translation accuracy not verified.",
+  "sections": [
+    {
+      "key": "open/#start",
+      "ja": "open/index.html#start",
+      "en": "open/index.en.html#start",
+      "lessons": [
+        "Scratchの作品を開く"
+      ]
+    },
+    {
+      "key": "open/#loading",
+      "ja": "open/index.html#loading",
+      "en": "open/index.en.html#loading",
+      "lessons": [
+        "Scratchの作品を開く"
+      ]
+    },
+    {
+      "key": "open/#extensions",
+      "ja": "open/index.html#extensions",
+      "en": "open/index.en.html#extensions",
+      "lessons": [
+        "カタログから拡張を追加"
+      ]
+    },
+    {
+      "key": "open/#review",
+      "ja": "open/index.html#review",
+      "en": "open/index.en.html#review",
+      "lessons": [
+        "拡張の確認と診断を読む"
+      ]
+    },
+    {
+      "key": "open/#retry",
+      "ja": "open/index.html#retry",
+      "en": "open/index.en.html#retry",
+      "lessons": [
+        "拡張の確認と診断を読む"
+      ]
+    },
+    {
+      "key": "open/#project-diagnostics",
+      "ja": "open/index.html#project-diagnostics",
+      "en": "open/index.en.html#project-diagnostics",
+      "lessons": [
+        "拡張の確認と診断を読む"
+      ]
+    },
+    {
+      "key": "open/#project-catalog",
+      "ja": "open/index.html#project-catalog",
+      "en": "open/index.en.html#project-catalog",
+      "lessons": [
+        "作品一覧を整理する"
+      ]
+    },
+    {
+      "key": "screen/#menu-bar",
+      "ja": "screen/index.html#menu-bar",
+      "en": "screen/index.en.html#menu-bar",
+      "lessons": [
+        "画面の地図を覚える"
+      ]
+    },
+    {
+      "key": "screen/#plus-menu",
+      "ja": "screen/index.html#plus-menu",
+      "en": "screen/index.en.html#plus-menu",
+      "lessons": [
+        "画面の地図を覚える",
+        "便利なアドオンを見つける"
+      ]
+    },
+    {
+      "key": "screen/#ai-agents",
+      "ja": "screen/index.html#ai-agents",
+      "en": "screen/index.en.html#ai-agents",
+      "lessons": [
+        "AIに相談する入口を作る"
+      ]
+    },
+    {
+      "key": "screen/#file-menu",
+      "ja": "screen/index.html#file-menu",
+      "en": "screen/index.en.html#file-menu",
+      "lessons": [
+        "画面の地図を覚える",
+        "保存とコピーを使い分ける"
+      ]
+    },
+    {
+      "key": "screen/#edit-menu",
+      "ja": "screen/index.html#edit-menu",
+      "en": "screen/index.en.html#edit-menu",
+      "lessons": [
+        "画面の地図を覚える"
+      ]
+    },
+    {
+      "key": "screen/#target-undo",
+      "ja": "screen/index.html#target-undo",
+      "en": "screen/index.en.html#target-undo",
+      "lessons": [
+        "間違えた編集を取り消す"
+      ]
+    },
+    {
+      "key": "screen/#sprite-restore",
+      "ja": "screen/index.html#sprite-restore",
+      "en": "screen/index.en.html#sprite-restore",
+      "lessons": [
+        "間違えた編集を取り消す"
+      ]
+    },
+    {
+      "key": "screen/#extension-controls",
+      "ja": "screen/index.html#extension-controls",
+      "en": "screen/index.en.html#extension-controls",
+      "lessons": [
+        "画面の地図を覚える",
+        "動かない理由を調べる"
+      ]
+    },
+    {
+      "key": "screen/#debugger",
+      "ja": "screen/index.html#debugger",
+      "en": "screen/index.en.html#debugger",
+      "lessons": []
+    },
+    {
+      "key": "screen/#layout",
+      "ja": "screen/index.html#layout",
+      "en": "screen/index.en.html#layout",
+      "lessons": [
+        "画面の地図を覚える"
+      ]
+    },
+    {
+      "key": "sprites/#sprite-drawer",
+      "ja": "sprites/index.html#sprite-drawer",
+      "en": "sprites/index.en.html#sprite-drawer",
+      "lessons": [
+        "スプライトをすぐ見つける"
+      ]
+    },
+    {
+      "key": "sprites/#sprite-tabs",
+      "ja": "sprites/index.html#sprite-tabs",
+      "en": "sprites/index.en.html#sprite-tabs",
+      "lessons": [
+        "スプライトをすぐ見つける"
+      ]
+    },
+    {
+      "key": "sprites/#functions",
+      "ja": "sprites/index.html#functions",
+      "en": "sprites/index.en.html#functions",
+      "lessons": [
+        "処理の入口を一覧する",
+        "一つのスクリプトに集中",
+        "関数のつながりを見る"
+      ]
+    },
+    {
+      "key": "sprites/#call-graph",
+      "ja": "sprites/index.html#call-graph",
+      "en": "sprites/index.en.html#call-graph",
+      "lessons": []
+    },
+    {
+      "key": "sprites/#media-panes",
+      "ja": "sprites/index.html#media-panes",
+      "en": "sprites/index.en.html#media-panes",
+      "lessons": [
+        "絵と音を並べて編集"
+      ]
+    },
+    {
+      "key": "sprites/#variable-pane",
+      "ja": "sprites/index.html#variable-pane",
+      "en": "sprites/index.en.html#variable-pane",
+      "lessons": [
+        "変数とリストの値を見る"
+      ]
+    },
+    {
+      "key": "sprites/#messages",
+      "ja": "sprites/index.html#messages",
+      "en": "sprites/index.en.html#messages",
+      "lessons": [
+        "メッセージの行き先を探す"
+      ]
+    },
+    {
+      "key": "sprites/#backdrop",
+      "ja": "sprites/index.html#backdrop",
+      "en": "sprites/index.en.html#backdrop",
+      "lessons": [
+        "スプライトをすぐ見つける",
+        "別作品へコードや背景を渡す",
+        "用意された素材を取り込む"
+      ]
+    },
+    {
+      "key": "sprites/#variable-merge",
+      "ja": "sprites/index.html#variable-merge",
+      "en": "sprites/index.en.html#variable-merge",
+      "lessons": [
+        "変数やリストを統合する",
+        "変数を共有する範囲を変える"
+      ]
+    },
+    {
+      "key": "sprites/#web-fonts",
+      "ja": "sprites/index.html#web-fonts",
+      "en": "sprites/index.en.html#web-fonts",
+      "lessons": [
+        "文字にWebフォントを使う"
+      ]
+    },
+    {
+      "key": "stage/#stage-open",
+      "ja": "stage/index.html#stage-open",
+      "en": "stage/index.en.html#stage-open",
+      "lessons": [
+        "実行画面を好きな場所へ"
+      ]
+    },
+    {
+      "key": "stage/#stage-controls",
+      "ja": "stage/index.html#stage-controls",
+      "en": "stage/index.en.html#stage-controls",
+      "lessons": [
+        "実行画面を好きな場所へ"
+      ]
+    },
+    {
+      "key": "stage/#stage-menu",
+      "ja": "stage/index.html#stage-menu",
+      "en": "stage/index.en.html#stage-menu",
+      "lessons": [
+        "実行画面を好きな場所へ"
+      ]
+    },
+    {
+      "key": "stage/#dock",
+      "ja": "stage/index.html#dock",
+      "en": "stage/index.en.html#dock",
+      "lessons": [
+        "実行画面を好きな場所へ"
+      ]
+    },
+    {
+      "key": "stage/#ime-keys",
+      "ja": "stage/index.html#ime-keys",
+      "en": "stage/index.en.html#ime-keys",
+      "lessons": [
+        "実行画面を好きな場所へ"
+      ]
+    },
+    {
+      "key": "workspace/#splitter",
+      "ja": "workspace/index.html#splitter",
+      "en": "workspace/index.en.html#splitter",
+      "lessons": [
+        "見比べながら作る"
+      ]
+    },
+    {
+      "key": "workspace/#split-panes",
+      "ja": "workspace/index.html#split-panes",
+      "en": "workspace/index.en.html#split-panes",
+      "lessons": [
+        "こんな場面で助かる",
+        "見比べながら作る",
+        "絵と音を並べて編集"
+      ]
+    },
+    {
+      "key": "workspace/#multi-edit-view",
+      "ja": "workspace/index.html#multi-edit-view",
+      "en": "workspace/index.en.html#multi-edit-view",
+      "lessons": [
+        "見比べながら作る"
+      ]
+    },
+    {
+      "key": "workspace/#panel-popout",
+      "ja": "workspace/index.html#panel-popout",
+      "en": "workspace/index.en.html#panel-popout",
+      "lessons": [
+        "見比べながら作る"
+      ]
+    },
+    {
+      "key": "workspace/#detached-panels",
+      "ja": "workspace/index.html#detached-panels",
+      "en": "workspace/index.en.html#detached-panels",
+      "lessons": [
+        "見比べながら作る"
+      ]
+    },
+    {
+      "key": "workspace/#workspace-restore",
+      "ja": "workspace/index.html#workspace-restore",
+      "en": "workspace/index.en.html#workspace-restore",
+      "lessons": [
+        "見比べながら作る"
+      ]
+    },
+    {
+      "key": "blocks/#palette",
+      "ja": "blocks/index.html#palette",
+      "en": "blocks/index.en.html#palette",
+      "lessons": [
+        "欲しいブロックを検索",
+        "長いセリフと数値を入力"
+      ]
+    },
+    {
+      "key": "blocks/#palette-groups",
+      "ja": "blocks/index.html#palette-groups",
+      "en": "blocks/index.en.html#palette-groups",
+      "lessons": [
+        "パレットを使いやすくする",
+        "必要なグループだけ表示"
+      ]
+    },
+    {
+      "key": "blocks/#argument-text",
+      "ja": "blocks/index.html#argument-text",
+      "en": "blocks/index.en.html#argument-text",
+      "lessons": [
+        "長いセリフと数値を入力"
+      ]
+    },
+    {
+      "key": "blocks/#palette-add-extension",
+      "ja": "blocks/index.html#palette-add-extension",
+      "en": "blocks/index.en.html#palette-add-extension",
+      "lessons": []
+    },
+    {
+      "key": "blocks/#palette-search",
+      "ja": "blocks/index.html#palette-search",
+      "en": "blocks/index.en.html#palette-search",
+      "lessons": [
+        "欲しいブロックを検索"
+      ]
+    },
+    {
+      "key": "blocks/#palette-size",
+      "ja": "blocks/index.html#palette-size",
+      "en": "blocks/index.en.html#palette-size",
+      "lessons": [
+        "パレットを使いやすくする"
+      ]
+    },
+    {
+      "key": "blocks/#palette-order",
+      "ja": "blocks/index.html#palette-order",
+      "en": "blocks/index.en.html#palette-order",
+      "lessons": [
+        "パレットを使いやすくする"
+      ]
+    },
+    {
+      "key": "blocks/#palette-popout",
+      "ja": "blocks/index.html#palette-popout",
+      "en": "blocks/index.en.html#palette-popout",
+      "lessons": [
+        "パレットを使いやすくする"
+      ]
+    },
+    {
+      "key": "blocks/#delete-preview",
+      "ja": "blocks/index.html#delete-preview",
+      "en": "blocks/index.en.html#delete-preview",
+      "lessons": [
+        "スクリプトをまとめて選ぶ",
+        "間違えた編集を取り消す"
+      ]
+    },
+    {
+      "key": "blocks/#minimap",
+      "ja": "blocks/index.html#minimap",
+      "en": "blocks/index.en.html#minimap",
+      "lessons": [
+        "長いコードを見渡す"
+      ]
+    },
+    {
+      "key": "blocks/#context-menu",
+      "ja": "blocks/index.html#context-menu",
+      "en": "blocks/index.en.html#context-menu",
+      "lessons": [
+        "一つのスクリプトに集中",
+        "関数のつながりを見る"
+      ]
+    },
+    {
+      "key": "blocks/#clean-up-comments",
+      "ja": "blocks/index.html#clean-up-comments",
+      "en": "blocks/index.en.html#clean-up-comments",
+      "lessons": [
+        "コードとコメントを整える"
+      ]
+    },
+    {
+      "key": "blocks/#arrange",
+      "ja": "blocks/index.html#arrange",
+      "en": "blocks/index.en.html#arrange",
+      "lessons": [
+        "別のスプライトにコピー",
+        "長いコードを見渡す",
+        "コードとコメントを整える"
+      ]
+    },
+    {
+      "key": "blocks/#copy-palette-groups",
+      "ja": "blocks/index.html#copy-palette-groups",
+      "en": "blocks/index.en.html#copy-palette-groups",
+      "lessons": []
+    },
+    {
+      "key": "blocks/#script-selection",
+      "ja": "blocks/index.html#script-selection",
+      "en": "blocks/index.en.html#script-selection",
+      "lessons": [
+        "スクリプトをまとめて選ぶ",
+        "別のスプライトにコピー"
+      ]
+    },
+    {
+      "key": "search/#project-search",
+      "ja": "search/index.html#project-search",
+      "en": "search/index.en.html#project-search",
+      "lessons": [
+        "こんな場面で助かる",
+        "作品全体から探す"
+      ]
+    },
+    {
+      "key": "search/#search-scope",
+      "ja": "search/index.html#search-scope",
+      "en": "search/index.en.html#search-scope",
+      "lessons": [
+        "変数やリストを統合する",
+        "作品全体から探す"
+      ]
+    },
+    {
+      "key": "search/#replace",
+      "ja": "search/index.html#replace",
+      "en": "search/index.en.html#replace",
+      "lessons": [
+        "直す場所だけ置換する"
+      ]
+    },
+    {
+      "key": "documents/#forms",
+      "ja": "documents/index.html#forms",
+      "en": "documents/index.en.html#forms",
+      "lessons": [
+        "フォームで複雑な値を編集"
+      ]
+    },
+    {
+      "key": "documents/#documents",
+      "ja": "documents/index.html#documents",
+      "en": "documents/index.en.html#documents",
+      "lessons": [
+        "文書とコードを並べて直す"
+      ]
+    },
+    {
+      "key": "documents/#vscode",
+      "ja": "documents/index.html#vscode",
+      "en": "documents/index.en.html#vscode",
+      "lessons": []
+    },
+    {
+      "key": "documents/#yaml-tabs",
+      "ja": "documents/index.html#yaml-tabs",
+      "en": "documents/index.en.html#yaml-tabs",
+      "lessons": [
+        "文書とコードを並べて直す"
+      ]
+    },
+    {
+      "key": "documents/#asset-preview",
+      "ja": "documents/index.html#asset-preview",
+      "en": "documents/index.en.html#asset-preview",
+      "lessons": [
+        "素材と場面をプレビュー"
+      ]
+    },
+    {
+      "key": "documents/#runtime",
+      "ja": "documents/index.html#runtime",
+      "en": "documents/index.en.html#runtime",
+      "lessons": [
+        "素材と場面をプレビュー"
+      ]
+    },
+    {
+      "key": "reuse/#transfer",
+      "ja": "reuse/index.html#transfer",
+      "en": "reuse/index.en.html#transfer",
+      "lessons": [
+        "別作品へコードや背景を渡す"
+      ]
+    },
+    {
+      "key": "reuse/#bundle-assets",
+      "ja": "reuse/index.html#bundle-assets",
+      "en": "reuse/index.en.html#bundle-assets",
+      "lessons": [
+        "用意された素材を取り込む"
+      ]
+    },
+    {
+      "key": "save/#save",
+      "ja": "save/index.html#save",
+      "en": "save/index.en.html#save",
+      "lessons": [
+        "保存とコピーを使い分ける",
+        "作品をSB3やHTMLで配る"
+      ]
+    },
+    {
+      "key": "save/#restore-points",
+      "ja": "save/index.html#restore-points",
+      "en": "save/index.en.html#restore-points",
+      "lessons": [
+        "少し前の状態へ戻る"
+      ]
+    },
+    {
+      "key": "save/#project-properties",
+      "ja": "save/index.html#project-properties",
+      "en": "save/index.en.html#project-properties",
+      "lessons": [
+        "作品に情報を添える"
+      ]
+    },
+    {
+      "key": "save/#project-uri",
+      "ja": "save/index.html#project-uri",
+      "en": "save/index.en.html#project-uri",
+      "lessons": [
+        "作品に情報を添える"
+      ]
+    },
+    {
+      "key": "save/#storage",
+      "ja": "save/index.html#storage",
+      "en": "save/index.en.html#storage",
+      "lessons": [
+        "作品に入れるデータを選ぶ"
+      ]
+    },
+    {
+      "key": "save/#payload-formats",
+      "ja": "save/index.html#payload-formats",
+      "en": "save/index.en.html#payload-formats",
+      "lessons": [
+        "作品に入れるデータを選ぶ"
+      ]
+    },
+    {
+      "key": "save/#packager",
+      "ja": "save/index.html#packager",
+      "en": "save/index.en.html#packager",
+      "lessons": [
+        "文字にWebフォントを使う",
+        "作品をSB3やHTMLで配る",
+        "作品の版を公開する"
+      ]
+    },
+    {
+      "key": "git/#sb3-toolchain",
+      "ja": "git/index.html#sb3-toolchain",
+      "en": "git/index.en.html#sb3-toolchain",
+      "lessons": [
+        "作品をフォルダで管理"
+      ]
+    },
+    {
+      "key": "git/#project-folder",
+      "ja": "git/index.html#project-folder",
+      "en": "git/index.en.html#project-folder",
+      "lessons": [
+        "作品をフォルダで管理",
+        "フォルダと外部編集を見る"
+      ]
+    },
+    {
+      "key": "git/#open-remote",
+      "ja": "git/index.html#open-remote",
+      "en": "git/index.en.html#open-remote",
+      "lessons": [
+        "GitHubへ作品を持っていく"
+      ]
+    },
+    {
+      "key": "git/#external-changes",
+      "ja": "git/index.html#external-changes",
+      "en": "git/index.en.html#external-changes",
+      "lessons": []
+    },
+    {
+      "key": "git/#folder-files",
+      "ja": "git/index.html#folder-files",
+      "en": "git/index.en.html#folder-files",
+      "lessons": []
+    },
+    {
+      "key": "git/#local-git",
+      "ja": "git/index.html#local-git",
+      "en": "git/index.en.html#local-git",
+      "lessons": [
+        "少し前の状態へ戻る",
+        "変更をブロックの差分で読む",
+        "意味のある変更を残す",
+        "別のアイデアを試す"
+      ]
+    },
+    {
+      "key": "git/#block-diff",
+      "ja": "git/index.html#block-diff",
+      "en": "git/index.en.html#block-diff",
+      "lessons": [
+        "こんな場面で助かる",
+        "変更をブロックの差分で読む"
+      ]
+    },
+    {
+      "key": "git/#github-sync",
+      "ja": "git/index.html#github-sync",
+      "en": "git/index.en.html#github-sync",
+      "lessons": [
+        "GitHubへ作品を持っていく",
+        "手元とGitHubを同期する"
+      ]
+    },
+    {
+      "key": "git/#connection-methods",
+      "ja": "git/index.html#connection-methods",
+      "en": "git/index.en.html#connection-methods",
+      "lessons": []
+    },
+    {
+      "key": "git/#pull-request-review",
+      "ja": "git/index.html#pull-request-review",
+      "en": "git/index.en.html#pull-request-review",
+      "lessons": [
+        "変更を見てもらう"
+      ]
+    },
+    {
+      "key": "git/#send-review",
+      "ja": "git/index.html#send-review",
+      "en": "git/index.en.html#send-review",
+      "lessons": []
+    },
+    {
+      "key": "github/#migrate",
+      "ja": "github/index.html#migrate",
+      "en": "github/index.en.html#migrate",
+      "lessons": [
+        "作品をフォルダで管理",
+        "GitHubへ作品を持っていく"
+      ]
+    },
+    {
+      "key": "github/#starter",
+      "ja": "github/index.html#starter",
+      "en": "github/index.en.html#starter",
+      "lessons": []
+    },
+    {
+      "key": "github/#flow",
+      "ja": "github/index.html#flow",
+      "en": "github/index.en.html#flow",
+      "lessons": [
+        "別のアイデアを試す"
+      ]
+    },
+    {
+      "key": "github/#agent",
+      "ja": "github/index.html#agent",
+      "en": "github/index.en.html#agent",
+      "lessons": []
+    },
+    {
+      "key": "github/#issue",
+      "ja": "github/index.html#issue",
+      "en": "github/index.en.html#issue",
+      "lessons": [
+        "別のアイデアを試す"
+      ]
+    },
+    {
+      "key": "github/#branch",
+      "ja": "github/index.html#branch",
+      "en": "github/index.en.html#branch",
+      "lessons": [
+        "別のアイデアを試す"
+      ]
+    },
+    {
+      "key": "github/#edit",
+      "ja": "github/index.html#edit",
+      "en": "github/index.en.html#edit",
+      "lessons": [
+        "意味のある変更を残す"
+      ]
+    },
+    {
+      "key": "github/#commit",
+      "ja": "github/index.html#commit",
+      "en": "github/index.en.html#commit",
+      "lessons": [
+        "意味のある変更を残す"
+      ]
+    },
+    {
+      "key": "github/#commit-author",
+      "ja": "github/index.html#commit-author",
+      "en": "github/index.en.html#commit-author",
+      "lessons": []
+    },
+    {
+      "key": "github/#push",
+      "ja": "github/index.html#push",
+      "en": "github/index.en.html#push",
+      "lessons": [
+        "手元とGitHubを同期する"
+      ]
+    },
+    {
+      "key": "github/#push-without-connection",
+      "ja": "github/index.html#push-without-connection",
+      "en": "github/index.en.html#push-without-connection",
+      "lessons": []
+    },
+    {
+      "key": "github/#pull-request",
+      "ja": "github/index.html#pull-request",
+      "en": "github/index.en.html#pull-request",
+      "lessons": [
+        "変更を見てもらう"
+      ]
+    },
+    {
+      "key": "github/#check-project",
+      "ja": "github/index.html#check-project",
+      "en": "github/index.en.html#check-project",
+      "lessons": []
+    },
+    {
+      "key": "github/#merge",
+      "ja": "github/index.html#merge",
+      "en": "github/index.en.html#merge",
+      "lessons": [
+        "確認して変更を取り込む"
+      ]
+    },
+    {
+      "key": "github/#release",
+      "ja": "github/index.html#release",
+      "en": "github/index.en.html#release",
+      "lessons": [
+        "作品の版を公開する"
+      ]
+    },
+    {
+      "key": "github/#trouble",
+      "ja": "github/index.html#trouble",
+      "en": "github/index.en.html#trouble",
+      "lessons": [
+        "確認して変更を取り込む",
+        "作品の版を公開する"
+      ]
+    },
+    {
+      "key": "testing/#prepare",
+      "ja": "testing/index.html#prepare",
+      "en": "testing/index.en.html#prepare",
+      "lessons": [
+        "期待する動きをテストにする"
+      ]
+    },
+    {
+      "key": "testing/#run",
+      "ja": "testing/index.html#run",
+      "en": "testing/index.en.html#run",
+      "lessons": [
+        "テスト失敗からコードへ戻る"
+      ]
+    },
+    {
+      "key": "testing/#results",
+      "ja": "testing/index.html#results",
+      "en": "testing/index.en.html#results",
+      "lessons": [
+        "テスト失敗からコードへ戻る"
+      ]
+    },
+    {
+      "key": "testing/#isolation",
+      "ja": "testing/index.html#isolation",
+      "en": "testing/index.en.html#isolation",
+      "lessons": [
+        "テスト失敗からコードへ戻る"
+      ]
+    },
+    {
+      "key": "testing/#workflow",
+      "ja": "testing/index.html#workflow",
+      "en": "testing/index.en.html#workflow",
+      "lessons": [
+        "テスト失敗からコードへ戻る"
+      ]
+    },
+    {
+      "key": "editor-guide/#try",
+      "ja": "editor-guide/index.html#try",
+      "en": "editor-guide/index.en.html#try",
+      "lessons": [
+        "案内役がエディターに現れる"
+      ]
+    },
+    {
+      "key": "editor-guide/#targets",
+      "ja": "editor-guide/index.html#targets",
+      "en": "editor-guide/index.en.html#targets",
+      "lessons": [
+        "案内役がエディターに現れる",
+        "案内付きの作品を作る"
+      ]
+    },
+    {
+      "key": "editor-guide/#blocks",
+      "ja": "editor-guide/index.html#blocks",
+      "en": "editor-guide/index.en.html#blocks",
+      "lessons": [
+        "案内付きの作品を作る"
+      ]
+    },
+    {
+      "key": "editor-guide/#results",
+      "ja": "editor-guide/index.html#results",
+      "en": "editor-guide/index.en.html#results",
+      "lessons": [
+        "案内付きの作品を作る"
+      ]
+    },
+    {
+      "key": "editor-guide/#editing",
+      "ja": "editor-guide/index.html#editing",
+      "en": "editor-guide/index.en.html#editing",
+      "lessons": [
+        "案内付きの作品を作る"
+      ]
+    }
+  ],
+  "lessons": [
+    {
+      "title": "こんな場面で助かる",
+      "group": "作品を開いて試す",
+      "references": [
+        "search/#project-search",
+        "workspace/#split-panes",
+        "git/#block-diff"
+      ]
+    },
+    {
+      "title": "Scratchの作品を開く",
+      "group": "作品を開いて試す",
+      "references": [
+        "open/#start",
+        "open/#loading"
+      ]
+    },
+    {
+      "title": "画面の地図を覚える",
+      "group": "作品を開いて試す",
+      "references": [
+        "screen/#menu-bar",
+        "screen/#plus-menu",
+        "screen/#file-menu",
+        "screen/#edit-menu",
+        "screen/#extension-controls",
+        "screen/#layout"
+      ]
+    },
+    {
+      "title": "スプライトをすぐ見つける",
+      "group": "作品を開いて試す",
+      "references": [
+        "sprites/#sprite-drawer",
+        "sprites/#sprite-tabs",
+        "sprites/#backdrop"
+      ]
+    },
+    {
+      "title": "実行画面を好きな場所へ",
+      "group": "作品を開いて試す",
+      "references": [
+        "stage/#stage-open",
+        "stage/#stage-controls",
+        "stage/#stage-menu",
+        "stage/#dock",
+        "stage/#ime-keys"
+      ]
+    },
+    {
+      "title": "見比べながら作る",
+      "group": "作品を開いて試す",
+      "references": [
+        "workspace/#splitter",
+        "workspace/#split-panes",
+        "workspace/#multi-edit-view",
+        "workspace/#panel-popout",
+        "workspace/#detached-panels",
+        "workspace/#workspace-restore"
+      ]
+    },
+    {
+      "title": "欲しいブロックを検索",
+      "group": "ブロックを書く",
+      "references": [
+        "blocks/#palette",
+        "blocks/#palette-search"
+      ]
+    },
+    {
+      "title": "パレットを使いやすくする",
+      "group": "ブロックを書く",
+      "references": [
+        "blocks/#palette-size",
+        "blocks/#palette-order",
+        "blocks/#palette-popout",
+        "blocks/#palette-groups"
+      ]
+    },
+    {
+      "title": "必要なグループだけ表示",
+      "group": "ブロックを書く",
+      "references": [
+        "blocks/#palette-groups"
+      ]
+    },
+    {
+      "title": "長いセリフと数値を入力",
+      "group": "ブロックを書く",
+      "references": [
+        "blocks/#argument-text",
+        "blocks/#palette"
+      ]
+    },
+    {
+      "title": "スクリプトをまとめて選ぶ",
+      "group": "ブロックを書く",
+      "references": [
+        "blocks/#script-selection",
+        "blocks/#delete-preview"
+      ]
+    },
+    {
+      "title": "別のスプライトにコピー",
+      "group": "ブロックを書く",
+      "references": [
+        "blocks/#script-selection",
+        "blocks/#arrange"
+      ]
+    },
+    {
+      "title": "別作品へコードや背景を渡す",
+      "group": "ブロックを書く",
+      "references": [
+        "reuse/#transfer",
+        "sprites/#backdrop"
+      ]
+    },
+    {
+      "title": "間違えた編集を取り消す",
+      "group": "ブロックを書く",
+      "references": [
+        "screen/#target-undo",
+        "screen/#sprite-restore",
+        "blocks/#delete-preview"
+      ]
+    },
+    {
+      "title": "長いコードを見渡す",
+      "group": "ブロックを書く",
+      "references": [
+        "blocks/#minimap",
+        "blocks/#arrange"
+      ]
+    },
+    {
+      "title": "コードとコメントを整える",
+      "group": "ブロックを書く",
+      "references": [
+        "blocks/#clean-up-comments",
+        "blocks/#arrange"
+      ]
+    },
+    {
+      "title": "処理の入口を一覧する",
+      "group": "作品の仕組みを読む",
+      "references": [
+        "sprites/#functions"
+      ]
+    },
+    {
+      "title": "一つのスクリプトに集中",
+      "group": "作品の仕組みを読む",
+      "references": [
+        "sprites/#functions",
+        "blocks/#context-menu"
+      ]
+    },
+    {
+      "title": "関数のつながりを見る",
+      "group": "作品の仕組みを読む",
+      "references": [
+        "sprites/#functions",
+        "blocks/#context-menu"
+      ]
+    },
+    {
+      "title": "メッセージの行き先を探す",
+      "group": "作品の仕組みを読む",
+      "references": [
+        "sprites/#messages"
+      ]
+    },
+    {
+      "title": "変数とリストの値を見る",
+      "group": "作品の仕組みを読む",
+      "references": [
+        "sprites/#variable-pane"
+      ]
+    },
+    {
+      "title": "変数やリストを統合する",
+      "group": "作品の仕組みを読む",
+      "references": [
+        "sprites/#variable-merge",
+        "search/#search-scope"
+      ]
+    },
+    {
+      "title": "変数を共有する範囲を変える",
+      "group": "作品の仕組みを読む",
+      "references": [
+        "sprites/#variable-merge"
+      ]
+    },
+    {
+      "title": "作品全体から探す",
+      "group": "作品の仕組みを読む",
+      "references": [
+        "search/#project-search",
+        "search/#search-scope"
+      ]
+    },
+    {
+      "title": "直す場所だけ置換する",
+      "group": "作品の仕組みを読む",
+      "references": [
+        "search/#replace"
+      ]
+    },
+    {
+      "title": "絵と音を並べて編集",
+      "group": "素材と拡張を使う",
+      "references": [
+        "sprites/#media-panes",
+        "workspace/#split-panes"
+      ]
+    },
+    {
+      "title": "文字にWebフォントを使う",
+      "group": "素材と拡張を使う",
+      "references": [
+        "sprites/#web-fonts",
+        "save/#packager"
+      ]
+    },
+    {
+      "title": "用意された素材を取り込む",
+      "group": "素材と拡張を使う",
+      "references": [
+        "reuse/#bundle-assets",
+        "sprites/#backdrop"
+      ]
+    },
+    {
+      "title": "カタログから拡張を追加",
+      "group": "素材と拡張を使う",
+      "references": [
+        "open/#extensions",
+        "feature-map/#catalog"
+      ]
+    },
+    {
+      "title": "拡張の確認と診断を読む",
+      "group": "素材と拡張を使う",
+      "references": [
+        "open/#review",
+        "open/#retry",
+        "open/#project-diagnostics"
+      ]
+    },
+    {
+      "title": "フォームで複雑な値を編集",
+      "group": "素材と拡張を使う",
+      "references": [
+        "documents/#forms"
+      ]
+    },
+    {
+      "title": "文書とコードを並べて直す",
+      "group": "素材と拡張を使う",
+      "references": [
+        "documents/#documents",
+        "documents/#yaml-tabs"
+      ]
+    },
+    {
+      "title": "素材と場面をプレビュー",
+      "group": "素材と拡張を使う",
+      "references": [
+        "documents/#asset-preview",
+        "documents/#runtime"
+      ]
+    },
+    {
+      "title": "動かない理由を調べる",
+      "group": "動作を確かめ保存する",
+      "references": [
+        "screen/#extension-controls"
+      ]
+    },
+    {
+      "title": "期待する動きをテストにする",
+      "group": "動作を確かめ保存する",
+      "references": [
+        "testing/#prepare"
+      ]
+    },
+    {
+      "title": "テスト失敗からコードへ戻る",
+      "group": "動作を確かめ保存する",
+      "references": [
+        "testing/#run",
+        "testing/#results",
+        "testing/#isolation",
+        "testing/#workflow"
+      ]
+    },
+    {
+      "title": "保存とコピーを使い分ける",
+      "group": "動作を確かめ保存する",
+      "references": [
+        "save/#save",
+        "screen/#file-menu"
+      ]
+    },
+    {
+      "title": "少し前の状態へ戻る",
+      "group": "動作を確かめ保存する",
+      "references": [
+        "save/#restore-points",
+        "git/#local-git"
+      ]
+    },
+    {
+      "title": "作品に情報を添える",
+      "group": "動作を確かめ保存する",
+      "references": [
+        "save/#project-properties",
+        "save/#project-uri"
+      ]
+    },
+    {
+      "title": "作品に入れるデータを選ぶ",
+      "group": "動作を確かめ保存する",
+      "references": [
+        "save/#storage",
+        "save/#payload-formats"
+      ]
+    },
+    {
+      "title": "作品をSB3やHTMLで配る",
+      "group": "動作を確かめ保存する",
+      "references": [
+        "save/#save",
+        "save/#packager"
+      ]
+    },
+    {
+      "title": "作品一覧を整理する",
+      "group": "動作を確かめ保存する",
+      "references": [
+        "open/#project-catalog"
+      ]
+    },
+    {
+      "title": "作品をフォルダで管理",
+      "group": "履歴を残し共有する",
+      "references": [
+        "git/#sb3-toolchain",
+        "git/#project-folder",
+        "github/#migrate"
+      ]
+    },
+    {
+      "title": "フォルダと外部編集を見る",
+      "group": "履歴を残し共有する",
+      "references": [
+        "git/#project-folder"
+      ]
+    },
+    {
+      "title": "変更をブロックの差分で読む",
+      "group": "履歴を残し共有する",
+      "references": [
+        "git/#block-diff",
+        "git/#local-git"
+      ]
+    },
+    {
+      "title": "意味のある変更を残す",
+      "group": "履歴を残し共有する",
+      "references": [
+        "git/#local-git",
+        "github/#edit",
+        "github/#commit"
+      ]
+    },
+    {
+      "title": "別のアイデアを試す",
+      "group": "履歴を残し共有する",
+      "references": [
+        "github/#flow",
+        "github/#issue",
+        "github/#branch",
+        "git/#local-git"
+      ]
+    },
+    {
+      "title": "GitHubへ作品を持っていく",
+      "group": "履歴を残し共有する",
+      "references": [
+        "github/#migrate",
+        "git/#github-sync",
+        "git/#open-remote"
+      ]
+    },
+    {
+      "title": "手元とGitHubを同期する",
+      "group": "履歴を残し共有する",
+      "references": [
+        "git/#github-sync",
+        "github/#push"
+      ]
+    },
+    {
+      "title": "変更を見てもらう",
+      "group": "履歴を残し共有する",
+      "references": [
+        "github/#pull-request",
+        "git/#pull-request-review"
+      ]
+    },
+    {
+      "title": "確認して変更を取り込む",
+      "group": "履歴を残し共有する",
+      "references": [
+        "github/#merge",
+        "github/#trouble"
+      ]
+    },
+    {
+      "title": "作品の版を公開する",
+      "group": "履歴を残し共有する",
+      "references": [
+        "github/#release",
+        "github/#trouble",
+        "save/#packager"
+      ]
+    },
+    {
+      "title": "案内役がエディターに現れる",
+      "group": "教材と自分向けの設定",
+      "references": [
+        "editor-guide/#try",
+        "editor-guide/#targets"
+      ]
+    },
+    {
+      "title": "案内付きの作品を作る",
+      "group": "教材と自分向けの設定",
+      "references": [
+        "editor-guide/#targets",
+        "editor-guide/#blocks",
+        "editor-guide/#results",
+        "editor-guide/#editing"
+      ]
+    },
+    {
+      "title": "AIに相談する入口を作る",
+      "group": "教材と自分向けの設定",
+      "references": [
+        "screen/#ai-agents",
+        "feature-map/#availability"
+      ]
+    },
+    {
+      "title": "便利なアドオンを見つける",
+      "group": "教材と自分向けの設定",
+      "references": [
+        "screen/#plus-menu",
+        "feature-map/#addons",
+        "feature-map/#catalog"
+      ]
+    }
+  ]
+}

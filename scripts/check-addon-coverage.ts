@@ -1,0 +1,20 @@
+import {execFileSync} from 'node:child_process';
+import {readFileSync} from 'node:fs';
+import {fileURLToPath} from 'node:url';
+const [editor,gui]=process.argv.slice(2);
+if(!editor||!gui) throw new Error('Usage: check-addon-coverage.ts EDITOR_CHECKOUT GUI_CHECKOUT');
+const git=(repo:string,...args:string[])=>execFileSync('git',['-C',repo,...args],{encoding:'utf8',maxBuffer:32*1024*1024}).trim();
+const editorRevision=git(editor,'rev-parse','HEAD');
+const {guiRevision}=JSON.parse(git(editor,'show',editorRevision+':site/source.json'));
+if(!guiRevision) throw new Error('Missing GUI pin');
+const paths=git(gui,'ls-tree','-r','--name-only',guiRevision,'src/addons/addons').split('\n');
+const manifests=paths.flatMap(p=>{const m=p.match(/^src\/addons\/addons\/([^/]+)\/_manifest_entry\.js$/);return m?[m[1]]:[]}).sort();
+if(!manifests.length) throw new Error('No addon manifests at pinned GUI revision');
+const index=(name:string)=>readFileSync(fileURLToPath(new URL('../docs/features/feature-map/'+name,import.meta.url)),'utf8');
+const ids=(html:string)=>[...html.matchAll(/\bid=["']addon-([^"']+)["']/g)].map(m=>m[1]).sort();
+const ja=index('index.html'),en=index('index.en.html');
+const compare=(html:string)=>{
+ const listed=ids(html);
+ return {listed:listed.length,missing:manifests.filter(x=>!listed.includes(x)),extra:listed.filter(x=>!manifests.includes(x)),duplicates:listed.filter((x,i)=>listed.indexOf(x)!==i),linkedRevisions:[...new Set([...html.matchAll(/scratch-gui\/blob\/([a-f0-9]{40})\/src\/addons/g)].map(m=>m[1]))]};
+};
+console.log(JSON.stringify({scope:'Manifest inventory candidates; actual bundling and default settings require separate verification.',editorRevision,guiRevision,manifestCount:manifests.length,ja:compare(ja),en:compare(en)},null,2));

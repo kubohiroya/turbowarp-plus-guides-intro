@@ -1,0 +1,24 @@
+import {readFileSync} from 'node:fs';
+import {fileURLToPath} from 'node:url';
+import {createHash} from 'node:crypto';
+import {execFileSync} from 'node:child_process';
+import {parse} from 'yaml';
+const [snapshot,dashboard]=process.argv.slice(2);
+if(!snapshot||!dashboard) throw new Error('Usage: check-catalog-coverage.ts EXTENSIONS_JSON DASHBOARD_CHECKOUT');
+const bytes=readFileSync(snapshot);
+const catalog=JSON.parse(bytes.toString('utf8'));
+if(catalog.schemaVersion!==1||!Array.isArray(catalog.extensions)) throw new Error('Unsupported extension catalog');
+const entries=catalog.extensions;
+const ids=entries.map((e:{id:string})=>e.id);
+if(ids.some((id:unknown)=>typeof id!=='string'||!id)||new Set(ids).size!==ids.length) throw new Error('Invalid or duplicate catalog IDs');
+const git=(...args:string[])=>execFileSync('git',['-C',dashboard,...args],{encoding:'utf8'}).trim();
+const revision=git('rev-parse','HEAD');
+const config=parse(git('show',revision+':catalog.yaml'));
+const repos=new Set(config.categories.flatMap((c:{packages:string[]})=>c.packages));
+const compare=(name:string)=>{
+ const html=readFileSync(fileURLToPath(new URL('../docs/features/feature-map/'+name,import.meta.url)),'utf8');
+ const rows=[...html.matchAll(/<tr\s+id=["']extension-([^"']+)["'][^>]*>([\s\S]*?)<\/tr>/g)].map(m=>({id:m[1],repository:m[2].match(/https:\/\/kubohiroya\.github\.io\/([^/"']+)\//)?.[1],version:m[2].match(/<\/code>\s*·\s*([^<]+)<\/small>/)?.[1]?.trim()}));
+ const listed=rows.map(r=>r.id);
+ return {listed:listed.length,missing:ids.filter((id:string)=>!listed.includes(id)),extra:listed.filter(id=>!ids.includes(id)),duplicates:listed.filter((id,i)=>listed.indexOf(id)!==i),versionDifferences:rows.flatMap(r=>{const e=entries.find((e:{id:string})=>e.id===r.id);return e&&r.version!==e.version?[{id:r.id,index:r.version??null,catalog:e.version}]:[]}),repositoryReview:rows.filter(r=>!r.repository||!repos.has(r.repository)).map(r=>r.id)};
+};
+console.log(JSON.stringify({scope:'Supplied catalog snapshot, not live availability; repository links are candidates only.',catalogSha256:createHash('sha256').update(bytes).digest('hex'),dashboardRevision:revision,catalogCount:ids.length,ja:compare('index.html'),en:compare('index.en.html')},null,2));
