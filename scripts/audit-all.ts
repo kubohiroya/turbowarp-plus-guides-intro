@@ -6,7 +6,7 @@ const root=fileURLToPath(new URL('../',import.meta.url));
 const run=(name:string,...args:string[])=>execFileSync(process.execPath,[resolve(root,'scripts',name),...args],{cwd:root,encoding:'utf8',maxBuffer:32*1024*1024});
 const args=process.argv.slice(2);
 if(args.length!==0&&args.length!==2&&args.length!==3) throw new Error('Usage: audit-all.ts [CHECKOUT_PARENT OUTPUT_DIRECTORY [EXTENSIONS_JSON]]');
-for(const [name,flags] of [['generate-feature-matrix.ts',['--check']],['generate-audit-report.ts',['--check']],['check-guide-links.ts',[]]] as const) process.stdout.write(run(name,...flags));
+for(const [name,flags] of [['generate-feature-matrix.ts',['--check']],['generate-audit-report.ts',['--check']],['check-guide-links.ts',[]],['check-story-build.ts',[]]] as const) process.stdout.write(run(name,...flags));
 if(args.length){
  const parent=resolve(args[0]),out=resolve(args[1]);
  mkdirSync(out,{recursive:true});
