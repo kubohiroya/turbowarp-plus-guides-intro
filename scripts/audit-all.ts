@@ -14,5 +14,6 @@ if(args.length){
  for(const [name,source,file] of [['collect-versions.ts',editor,'editor-versions.json'],['collect-implementation.ts',editor,'editor-implementation.json'],['collect-specialist-courses.ts',parent,'specialist-courses.json']]) process.stdout.write(run(name,source,resolve(out,file)));
  const addons=run('check-addon-coverage.ts',editor,resolve(parent,'scratch-gui'));
  writeFileSync(resolve(out,'addon-coverage.json'),addons);
+ process.stdout.write(run('integrate-audit.ts',out));
  console.log('Upstream inventory saved to '+out);
 }
