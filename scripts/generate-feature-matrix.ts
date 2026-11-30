@@ -37,7 +37,13 @@ for (const raw of read('story/plus-library-chapters.txt').split(/\r?\n/)) {
   }
 }
 unique(lessons.map(l=>l.title),'lesson titles');
-const output=JSON.stringify({scope:'Structural correspondence only; implementation and translation accuracy not verified.',sections,lessons},null,2)+'\n';
+const implementation = JSON.parse(read('data/implementation-map.json'));
+const implementationKeys = implementation.entries.map((entry: {package:string;entrypoint:string;symbol:string;section:string|null}) => {
+  if (entry.section !== null && !byKey.has(entry.section)) throw new Error('Unknown implementation section: '+entry.section);
+  return JSON.stringify([entry.package,entry.entrypoint,entry.symbol,entry.section]);
+});
+unique(implementationKeys,'implementation mappings');
+const output=JSON.stringify({implementation,scope:'Structural correspondence only; implementation and translation accuracy not verified.',sections,lessons},null,2)+'\n';
 const path=resolve(root,'docs/features/feature-map/matrix.json');
 if(process.argv.includes('--check')) {
   if(readFileSync(path,'utf8')!==output) throw new Error('Feature matrix is stale');
