@@ -21,3 +21,4 @@ jobs:
           node-version: '24'
       - run: npm run audit:check
       - run: node scripts/test-version-audit.ts
+      - run: npm run audit:links
