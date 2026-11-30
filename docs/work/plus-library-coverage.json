@@ -11,7 +11,7 @@
     45,
     53
   ],
-  "totalDialogueSeconds": 1226,
+  "totalDialogueSeconds": 1250,
   "coverage": [
     {
       "chapter": 1,
@@ -43,7 +43,7 @@
         "screen/#extension-controls",
         "screen/#layout"
       ],
-      "mode": "画面で試す"
+      "mode": "Guideで体験"
     },
     {
       "chapter": 4,
@@ -53,7 +53,7 @@
         "sprites/#sprite-tabs",
         "sprites/#backdrop"
       ],
-      "mode": "画面で試す"
+      "mode": "Guideで体験"
     },
     {
       "chapter": 5,
@@ -168,6 +168,7 @@
       "title": "コードとコメントを整える",
       "references": [
         "blocks/#clean-up-comments",
+        "https://kubohiroya.github.io/turbowarp-plus-editor/features/screen/#code-menu",
         "blocks/#arrange"
       ],
       "mode": "画面で試す"

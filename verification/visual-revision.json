@@ -1,0 +1,23 @@
+{
+  "headless": true,
+  "editorRevision": "dc09164e1633a7fe6bd8badafd9bfc91a707ce57",
+  "artifact": {
+    "filename": "plus-library-4.0.sb3",
+    "bytes": 3946511,
+    "sha256": "8625c5ffc794cdfa33f6050d826ec8cdef3c2348d66dd117f3027c8b583affd4"
+  },
+  "stageVisuals": 56,
+  "observedDialogueCostumes": [
+    "MokoThink",
+    "PuraIdle",
+    "PuraExplain"
+  ],
+  "checks": [
+    "diagram, read pacing, expression switches",
+    "guide pointed at the actual Project search input and completed on click",
+    "Guide sprites behavior confirmed",
+    "Guide skip behavior confirmed",
+    "Guide unavailable fallback in Scratch layout reached chapter result",
+    "Guide workspace behavior confirmed"
+  ]
+}

@@ -7,6 +7,7 @@ import {strFromU8, strToU8, unzipSync, zipSync} from 'fflate';
 import YAML from 'yaml';
 import {readAppRelease, appBasePath} from './app-dependency.ts';
 import {createPlusLibrary, writeLibraryIndex} from './build-plus-library.ts';
+import {actorPose, addExpressionCostumes, dialoguePose, reactionPose, registerCast, type DialogueLine} from './dialogue.ts';
 import {advanceActor, advanceArt, createReadingPacing} from './reading.ts';
 
 const pacing = createReadingPacing(block);
@@ -46,13 +47,15 @@ async function board(id: string, title: string, rows: readonly string[], label:s
 }
 const show=(actor:string,x:number,y:number,scale=100,skin=actors[actor])=>({[`${actor}.show`]:{skin,x,y,scale}});
 const hide=(actor:string)=>({[`${actor}.hide`]:{}});
-const cast=()=>[show('Pura',-135,-110,9.5),show('Moko',135,-110,9.5)];
+const cast=()=>[actorPose('Pura','Idle'),actorPose('Moko','Idle')];
 const hideCast=()=>[hide('Pura'),hide('Moko')];
 const showAdvance=()=>show(advanceActor,220,-151);
 const readBoard=()=>[...hideCast(),showAdvance(),...pacing.wait('Stage'),hide(advanceActor)];
-function say(lines: readonly (readonly string[])[]) {
-  return [showAdvance(),...lines.flatMap(([speaker,line])=>
-    pacing.wait(speaker==='P'?'Pura':'Moko',line)),hide(advanceActor)];
+function say(lines: readonly DialogueLine[]) {
+  const actions = lines.flatMap(line => [
+    ...reactionPose(line), dialoguePose(line), ...pacing.wait(line[0] === 'P' ? 'Pura' : 'Moko', line[1])
+  ]);
+  return [showAdvance(), ...actions, hide(advanceActor)];
 }
 function guide(id:string, spec:any) {guides[id]=spec; return {broadcastMessageAndWait:`lesson:${id}`};}
 function nativeChoices(scenes:Record<string,any[]>,prefix:string) {
@@ -64,8 +67,7 @@ function nativeChoices(scenes:Record<string,any[]>,prefix:string) {
 
 async function createStory() {
   await mkdir(path.join(storyRoot,'assets'),{recursive:true}); await mkdir(output,{recursive:true});
-  art.PuraIdle={kind:'costume',target:'Pura',file:'assets/pura.png'};
-  art.MokoIdle={kind:'costume',target:'Moko',file:'assets/moko.png'};
+  registerCast((id, target, file) => {art[id] = {kind:'costume',target,file,center:[164,149.875]};});
   await svg(advanceActor,advanceArt,20,18,'costume',advanceActor);
   actors[advanceActor]=advanceActor;
   const common={kamishibai:'4.0',controls:{keymaps:{production:{Space:'navigation.nextAction'}}},assets:art,actors};
@@ -75,7 +77,13 @@ async function createStory() {
       if(key==='stage')used.add(value as string);
       if(key.endsWith('.show'))used.add((value as any).skin);
     }
-    return {...common,assets:Object.fromEntries(Object.entries(art).filter(([id])=>used.has(id))),cover:{backdrop},scenes};
+    const assets = Object.fromEntries(Object.entries(art).filter(([id]) => used.has(id))
+      .map(([id, {center: _center, ...asset}]) => {
+        const {kind, target} = asset;
+        // Actor costumes are already in the SB3 with their aligned rotation centers.
+        return [id, target === 'Pura' || target === 'Moko' ? {kind, target, name:id} : asset];
+      }));
+    return {...common,assets,cover:{backdrop},scenes};
   };
   const library = await createPlusLibrary(storyRoot, {actors,art,svg,board,text,show,hide,cast,readBoard,say,guide});
   nativeChoices(library.scenes,'library');
@@ -91,7 +99,6 @@ async function createStory() {
   }
   // The published runtime has a lower bundle limit than the builder. Keep still backgrounds in the Stage.
   await writeFile(path.join(storyRoot,'plus-library-backdrops.json'),JSON.stringify(libraryBackdrops,null,2)+'\n');
-  libraryDocument.assets = Object.fromEntries(Object.entries(libraryDocument.assets).map(([id, {center, ...asset}]) => [id, asset]));
   await writeFile(path.join(storyRoot,'plus-library.k4.yml'),YAML.stringify(libraryDocument,{lineWidth:0,aliasDuplicateObjects:false}));
 }
 
@@ -128,6 +135,16 @@ async function actorBase(base:Uint8Array) {
       stage.blocks[switcher] = block('looks_switchbackdropto',null,hat,{BACKDROP:literal(name)});
     }
   }
+  if (Object.keys(guides).length) {
+    stage.blocks.skipGuideKey = {
+      ...block('event_whenkeypressed','skipGuideIf',null,{}, {KEY_OPTION:['x',null]},true), x:820,y:740
+    };
+    stage.blocks.skipGuideIf = block('control_if',null,'skipGuideKey',
+      {CONDITION:[2,'guideIsWaiting'],SUBSTACK:[2,'skipGuide']});
+    stage.blocks.guideIsWaiting = block('operator_equals',null,'skipGuideIf',
+      {OPERAND1:[3,[12,'ガイドの状態','lessonGuideResult'],[10,'']],OPERAND2:literal('待機中')});
+    stage.blocks.skipGuide = block('kubohiroyaeditorguide_hide',null,'skipGuideIf');
+  }
   for(const [id,g]of Object.entries(guides))stage.broadcasts[`lesson_${id}`]=`lesson:${id}`;
   for(const[id,routes]of Object.entries(choices)){
     const hat=`choice_${id}`,reset=hat+'_reset',wait=hat+'_wait';stage.broadcasts[hat]=`choice:${id}`;
@@ -154,7 +171,7 @@ async function actorBase(base:Uint8Array) {
     const assetId=hash(data,'md5'),md5ext=`${assetId}.${png?'png':'svg'}`;files[md5ext]=data;
     const blocks:Record<string,any>={};let y=40;
     pacing.install(name,blocks);
-    if(name!==advanceActor&&name!=='Pura'&&name!=='Moko'&&name!=='LibraryExample'){
+    if(name!==advanceActor&&name!=='Pura'&&name!=='Moko'&&name!=='LibraryExample'&&name!=='LibraryPointer'){
       blocks.clicked=block('event_whenthisspriteclicked','choose',null,{}, {},true);
       blocks.choose=block('data_setvariableto',null,'clicked',{VALUE:literal(name)},{VARIABLE:['教材の選択','lessonChoice']});
     }
@@ -163,13 +180,22 @@ async function actorBase(base:Uint8Array) {
       blocks.hideButton = block('looks_hide',null,'clear');
     }
     for(const[id,g]of Object.entries(guides).filter(([,g])=>g.actor===name)) {
-      blocks[`hat_${id}`]={...block('event_whenbroadcastreceived',`save_${id}`,null,{}, {BROADCAST_OPTION:[`lesson:${id}`,`lesson_${id}`]},true),y};y+=180;
-      blocks[`save_${id}`]=block('data_setvariableto',null,`hat_${id}`,{VALUE:[3,`wait_${id}`,[10,'']]},{VARIABLE:['ガイドの状態','lessonGuideResult']});
-      blocks[`wait_${id}`]=block('kubohiroyaeditorguide_spriteAndWait',null,`save_${id}`,{TARGET:literal(g.target),SIDE:literal('bottom'),MESSAGE:literal(g.message),ACTION:literal(g.action)});
+      blocks[`hat_${id}`]={...block('event_whenbroadcastreceived',`pending_${id}`,null,{}, {BROADCAST_OPTION:[`lesson:${id}`,`lesson_${id}`]},true),y};y+=180;
+      blocks[`pending_${id}`]=block('data_setvariableto',`save_${id}`,`hat_${id}`,
+        {VALUE:literal('待機中')},{VARIABLE:['ガイドの状態','lessonGuideResult']});
+      blocks[`save_${id}`]=block('data_setvariableto',null,`pending_${id}`,{VALUE:[3,`wait_${id}`,[10,'']]},{VARIABLE:['ガイドの状態','lessonGuideResult']});
+      blocks[`wait_${id}`]=block('kubohiroyaeditorguide_spriteAndWait',null,`save_${id}`,{TARGET:literal(g.target),SIDE:literal('bottom'),MESSAGE:literal(g.message+' ステージにフォーカスして X で省略できます。'),ACTION:literal(g.action)});
     }
     const costumes = [{name:asset,assetId,md5ext,dataFormat:png?'png':'svg',
       rotationCenterX:name===advanceActor?10:art[asset].center?.[0]??(png?656:105),rotationCenterY:name===advanceActor?9:art[asset].center?.[1]??(png?599.5:31),
       ...(png?{bitmapResolution:art[asset].center?1:2}:{})}];
+    costumes.push(...await addExpressionCostumes(name, async (costume, [rotationCenterX, rotationCenterY], bitmapResolution) => {
+      const bytes = await readFile(path.join(storyRoot, art[costume].file));
+      const assetId = hash(bytes, 'md5');
+      const md5ext = assetId + '.png';
+      files[md5ext] = bytes;
+      return {name:costume, assetId, md5ext, dataFormat:'png', rotationCenterX, rotationCenterY, bitmapResolution};
+    }));
     if (name==='LibraryExample') {
       const examples: Record<string,{file:string;width:number;height:number}> =
         JSON.parse(await readFile(path.join(storyRoot,'plus-library-examples.json'),'utf8'));
