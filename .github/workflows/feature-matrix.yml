@@ -19,6 +19,5 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
-      - run: npm run audit:check
+      - run: npm run audit:all
       - run: node scripts/test-version-audit.ts
-      - run: npm run audit:links
