@@ -1,0 +1,23 @@
+name: Feature matrix
+on:
+  pull_request:
+    paths:
+      - 'docs/features/**'
+      - 'story/plus-library-chapters.txt'
+      - 'data/**'
+      - 'scripts/generate-feature-matrix.ts'
+      - 'scripts/generate-audit-report.ts'
+      - 'package.json'
+      - '.github/workflows/feature-matrix.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm run audit:check
