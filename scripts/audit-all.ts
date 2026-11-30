@@ -12,6 +12,7 @@ if(args.length){
  mkdirSync(out,{recursive:true});
  const editor=resolve(parent,'turbowarp-plus-editor');
  for(const [name,source,file] of [['collect-versions.ts',editor,'editor-versions.json'],['collect-implementation.ts',editor,'editor-implementation.json'],['collect-specialist-courses.ts',parent,'specialist-courses.json']]) process.stdout.write(run(name,source,resolve(out,file)));
+ writeFileSync(resolve(out,'screenshot-freshness.json'),run('check-screenshot-freshness.ts',resolve(out,'editor-versions.json')));
  const addons=run('check-addon-coverage.ts',editor,resolve(parent,'scratch-gui'));
  writeFileSync(resolve(out,'addon-coverage.json'),addons);
  if(args[2]) writeFileSync(resolve(out,'catalog-coverage.json'),run('check-catalog-coverage.ts',resolve(args[2]),resolve(parent,'turbowarp-plus-packages')));
