@@ -1,0 +1,32 @@
+import {mkdtempSync,mkdirSync,writeFileSync,readFileSync,rmSync} from 'node:fs';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
+import {execFileSync} from 'node:child_process';
+import assert from 'node:assert/strict';
+import {fileURLToPath} from 'node:url';
+const root=mkdtempSync(join(tmpdir(),'feature-audit-'));
+const repo=join(root,'editor');
+const script=(name:string)=>fileURLToPath(new URL(name,import.meta.url));
+const git=(...args:string[])=>execFileSync('git',['-C',repo,...args],{encoding:'utf8'});
+const node=(name:string,...args:string[])=>execFileSync(process.execPath,[script(name),...args],{encoding:'utf8'});
+const pkg='@kubohiroya/turbowarp-plus-editor-code-views';
+try {
+ mkdirSync(join(repo,'site'),{recursive:true});
+ git('init');git('config','user.name','Fixture');git('config','user.email','fixture@example.invalid');
+ const write=(version:string)=>writeFileSync(join(repo,'package.json'),JSON.stringify({dependencies:{[pkg]:version}}));
+ write('1.0.0');writeFileSync(join(repo,'site/source.json'),JSON.stringify({guiRevision:'a'}));
+ git('add','.');git('commit','-m','first');
+ const before=join(root,'before.json'),after=join(root,'after.json');
+ write('2.0.0');
+ node('collect-versions.ts',repo,before);
+ assert.equal(JSON.parse(readFileSync(before,'utf8')).dependencies[pkg],'1.0.0');
+ git('add','.');git('commit','-m','second');
+ node('collect-versions.ts',repo,after);
+ const report=JSON.parse(node('check-documentation-drift.ts',before,after));
+ assert.equal(report.packages.length,1);
+ assert.equal(report.packages[0].status,'review-required');
+ assert.ok(report.packages[0].sections.includes('screen/#target-undo'));
+ assert.equal(report.editorRevisionChanged,true);
+ assert.equal(JSON.parse(node('check-documentation-drift.ts',after,after)).packages.length,0);
+ console.log('Version audit fixture passed');
+} finally {rmSync(root,{recursive:true,force:true});}
