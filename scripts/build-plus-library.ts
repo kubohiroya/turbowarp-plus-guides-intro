@@ -1,10 +1,18 @@
 import assert from 'node:assert/strict';
 import {readFile, writeFile} from 'node:fs/promises';
 import path from 'node:path';
+import {stageFigure} from './visual.ts';
+import type {DialogueLine} from './dialogue.ts';
 
 const guideRoot = '../features/';
 const recommended = [1, 6, 7, 19, 24, 36, 45, 53];
-const clickGuide = new Set([1, 24, 53]);
+const clickGuides: Record<number, {target: string; message: string}> = {
+  1: {target: 'project.search', message: '上の作品検索をクリック。作品の中を探す入口だよ。'},
+  3: {target: 'code.workspace', message: 'ここが選んだスプライトのコード領域。空いている場所をクリックしてみよう。'},
+  4: {target: 'sprite.list', message: 'この一覧から編集するスプライトを選ぶよ。関数れんしゅうを探してみよう。'},
+  24: {target: 'project.search', message: '作品検索は上の欄。ここをクリックして、得点などの名前を入力できるよ。'},
+  53: {target: 'project.search', message: 'いまプラが指しているのは作品検索。ここをクリックすれば案内が終わるよ。'}
+};
 const editGuide = new Set([10, 54]);
 const labels = [
   '作品を開く', 'ブロックを書く', '仕組みを読む', '素材と拡張',
@@ -29,7 +37,7 @@ export async function readLibrary(storyRoot: string) {
     const topic = topics.length;
     assert.ok(topic, row);
     const id = 'chapter_' + String(number).padStart(2, '0');
-    const guide = clickGuide.has(number) ? 'click' : editGuide.has(number) ? 'event:workspace.changed' : null;
+    const guide = clickGuides[number] ? 'click' : editGuide.has(number) ? 'event:workspace.changed' : null;
     const mode = guide ? 'Guideで体験' : number >= 29 && number <= 41 || number >= 43 && number <= 52 ? '操作例で確認' : '画面で試す';
     const dialogueSeconds = [question, entry, example, ...(guide ? [practice] : [])].reduce((total, line) =>
       total + Math.max(4.5, Math.round((Array.from(line).length / 6.2 + 1.4) * 10) / 10), 0);
@@ -54,13 +62,13 @@ interface Surface {
   hide(actor: string): Action;
   cast(): Action[];
   readBoard(): Action[];
-  say(lines: readonly (readonly string[])[], id: string): Action[];
+  say(lines: readonly DialogueLine[], id: string): Action[];
   guide(id: string, spec: {actor: string; target: string; message: string; action: string}): Action;
 }
 
 export async function createPlusLibrary(storyRoot: string, surface: Surface) {
   const {chapters, topics} = await readLibrary(storyRoot);
-  const examples: Record<number, {file: string; width: number; height: number}> =
+  const examples: Record<number, {file: string; width: number; height: number; caption?: string; focus?: [number, number]}> =
     JSON.parse(await readFile(path.join(storyRoot,'plus-library-examples.json'),'utf8'));
   const {actors, art, svg, board, text, show, hide, cast, readBoard, say, guide} = surface;
   const scenes: Record<string, Action[]> = {};
@@ -83,6 +91,12 @@ export async function createPlusLibrary(storyRoot: string, surface: Surface) {
     art[skin] = {kind: 'costume', file: example.file, target: demoActor, center: [example.width / 2, example.height / 2]};
     actors[demoActor] ??= skin;
   }
+  const pointer = 'LibraryPointer';
+  await svg(pointer, '<path d="M2 9h12V3l11 9-11 9v-6H2Z" fill="#ffcb55" stroke="white" stroke-width="4" stroke-linejoin="round"/>' +
+    '<path d="M2 9h12V3l11 9-11 9v-6H2Z" fill="#ffcb55" stroke="#452c85" stroke-width="1.5" stroke-linejoin="round"/>',
+    27, 24, 'costume', pointer);
+  art[pointer].center = [13.5, 12];
+  actors[pointer] = pointer;
   for (let i = 0; i < 11; i++) {
     const slot = slotName(i);
     await svg(slot, '<rect x="2" y="2" width="210" height="36" rx="9" fill="#5156ba" fill-opacity="0.07"/>',
@@ -134,7 +148,7 @@ export async function createPlusLibrary(storyRoot: string, surface: Surface) {
     const learn = 'Library_' + c.id + '_learn';
     const tryIt = 'Library_' + c.id + '_try';
     const recap = 'Library_' + c.id + '_result';
-    await board(learn, c.title, [c.entry, c.example], tag);
+    await board(learn, c.title, [c.entry], tag);
     const optionsForResult: [string, string][] = [
       [c.number < chapters.length ? '次の章へ' : '全体の目次へ', c.number < chapters.length ? chapter(c.number + 1) : 'menu'],
       ['この分野の章を選ぶ', 'topic_' + c.topic],
@@ -149,36 +163,52 @@ export async function createPlusLibrary(storyRoot: string, surface: Surface) {
       '<rect x="16" y="89" width="448" height="95" rx="12" fill="white"/>' +
       resultText(c.result, text) + resultOptions.artwork);
     const example = examples[c.number];
-    const nextScene = c.id + (example ? '_example' : '_try');
+    const exampleScene = c.id + '_example';
+    const exampleBoard = 'Library_' + exampleScene;
     if (example) {
-      const exampleScene = c.id + '_example';
-      const exampleBoard = 'Library_' + exampleScene;
       const actions = options(exampleScene, [['練習へ進む', c.id + '_try'], ['この分野の章を選ぶ', 'topic_' + c.topic]], -125);
-      await svg(exampleBoard, backdrop(c.title, c.number === 33 ? '対応拡張の画面例（開発版の図版）' : '機能ガイドの画面例',
-        '画面の配置やボタン名は撮影時点のものです。') + actions.artwork);
+      await svg(exampleBoard, backdrop(c.title, '操作例', example.caption ?? '図で確認したら「練習へ進む」。') + actions.artwork);
+      const scale = Math.min(437 / example.width, 191 / example.height);
+      const focus = example.focus ? [
+        show(pointer, (example.focus[0] - 0.5) * example.width * scale - 12,
+          -1 + (0.5 - example.focus[1]) * example.height * scale)
+      ] : [];
       scenes[exampleScene] = [...clearSlots, {stage: exampleBoard}, hide('Pura'), hide('Moko'),
-        {broadcastMessageAndWait: 'library:example:' + c.number}, ...actions.actions];
+        {broadcastMessageAndWait: 'library:example:' + c.number}, ...focus, ...actions.actions];
+    } else {
+      await svg(exampleBoard, stageFigure(String(c.number), c.title, text));
+      scenes[exampleScene] = [...clearSlots, {stage: exampleBoard}, ...readBoard(), {goto: c.id + '_try'}];
     }
+    const surprise = [10, 30, 34].includes(c.number);
+    const mokoExplains = [15, 20, 26, 35, 43, 47].includes(c.number);
+    const exchange: DialogueLine[] = [
+      ['M', c.question, surprise ? 'Surprise' : 'Think', surprise ? 'Surprise' : undefined],
+      ['P', c.entry, [23, 40, 49].includes(c.number) ? 'Think' : 'Explain'],
+      [mokoExplains ? 'M' : 'P', c.example, 'Explain']
+    ];
     scenes[c.id] = [...clearSlots, {stage: learn}, ...readBoard(), ...cast(),
-      ...say([['M', c.question], ['P', c.entry], ['P', c.example]], 'library_' + c.id),
-      {goto: nextScene}];
+      ...say(exchange, 'library_' + c.id), {goto: exampleScene}];
     const practiceOptions = options(c.id + '_try', [['結果を見る', c.id + '_result'], ['この分野の章を選ぶ', 'topic_' + c.topic]], -40);
     const practiceNote = c.guide ? 'Guideを飛ばすには、ステージに戻ってSpace。' : '操作例や練習が終わったら「結果を見る」。';
     await svg(tryIt, backdrop(c.mode, tag, practiceNote) +
       '<rect x="16" y="89" width="448" height="95" rx="12" fill="white"/>' + resultText(c.practice, text) +
       (c.guide ? '' : practiceOptions.artwork));
     const task: Action[] = c.guide ? [
-      ...readBoard(), ...cast(), ...say([['M', c.practice]], 'library_' + c.id + '_practice'),
+      ...readBoard(), ...cast(), ...say([['M', c.practice, 'Think']], 'library_' + c.id + '_practice'),
       guide('library_' + c.id, {actor: 'Pura',
-        target: c.guide === 'click' ? 'project.search' : 'code.workspace',
-        message: c.guide === 'click' ? 'この検索欄をクリック。案内だけ省略するならステージを押してSpace。'
-          : '「関数れんしゅう」で個数を一つ変えてみよう。コードが変わると続きに進みます。',
+        target: clickGuides[c.number]?.target ?? 'code.workspace',
+        message: (clickGuides[c.number]?.message ??
+          '「関数れんしゅう」で個数を一つ変えてみよう。コードの変更を待つよ。') +
+          '省略するときはステージの余白を押して X。',
         action: c.guide}),
       {goto: c.id + '_result'}
     ] : [hide('Pura'), hide('Moko'), ...practiceOptions.actions];
     scenes[c.id + '_try'] = [...clearSlots, {stage: tryIt}, ...task];
+    const celebration = c.number === chapters.length ? [
+      show('Pura', -135, -145, 22, 'PuraCelebrate'), show('Moko', 135, -145, 22, 'MokoCelebrate')
+    ] : [];
     scenes[c.id + '_result'] = [...clearSlots, hide('Pura'), hide('Moko'), {stage: recap},
-      ...resultOptions.actions];
+      ...celebration, ...resultOptions.actions];
 
   }
   // The first DSL scene is the start scene even when a chapter has a screenshot.
@@ -204,7 +234,7 @@ export async function writeLibraryIndex(storyRoot: string, output: string) {
       const c = chapters[number - 1];
       return '<article id="chapter-' + chapterNumber(number) + '"><h3>' + chapterNumber(number) + ' ' + escape(c.title) + '</h3><p>' +
         escape(c.practice) + '</p><p class="refs">' + c.references.map((link, i) =>
-          '<a href="' + guideRoot + escape(link) + '">機能ガイド ' + (i + 1) + '</a>').join(' · ') + '</p></article>';
+          '<a href="' + (link.startsWith('https://') ? escape(link) : guideRoot + escape(link)) + '">機能ガイド ' + (i + 1) + '</a>').join(' · ') + '</p></article>';
     }).join('\n') + '</section>').join('\n');
   await writeFile(path.join(output, 'plus-library-index.html'), `<!doctype html>
 <html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width">
