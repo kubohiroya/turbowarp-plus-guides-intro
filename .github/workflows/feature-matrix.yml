@@ -3,7 +3,8 @@ on:
   pull_request:
     paths:
       - 'docs/features/**'
-      - 'story/plus-library-chapters.txt'
+      - 'story/**'
+      - 'docs/work/**'
       - 'data/**'
       - 'scripts/**'
       - 'package.json'
