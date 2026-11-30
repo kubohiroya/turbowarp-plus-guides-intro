@@ -5,8 +5,7 @@ on:
       - 'docs/features/**'
       - 'story/plus-library-chapters.txt'
       - 'data/**'
-      - 'scripts/generate-feature-matrix.ts'
-      - 'scripts/generate-audit-report.ts'
+      - 'scripts/**'
       - 'package.json'
       - '.github/workflows/feature-matrix.yml'
   workflow_dispatch:
@@ -21,3 +20,4 @@ jobs:
         with:
           node-version: '24'
       - run: npm run audit:check
+      - run: node scripts/test-version-audit.ts
