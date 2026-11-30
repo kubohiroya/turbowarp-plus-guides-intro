@@ -28,5 +28,14 @@ try {
  assert.ok(report.packages[0].sections.includes('screen/#target-undo'));
  assert.equal(report.editorRevisionChanged,true);
  assert.equal(JSON.parse(node('check-documentation-drift.ts',after,after)).packages.length,0);
- console.log('Version audit fixture passed');
+ mkdirSync(join(repo,'tests'),{recursive:true});
+ writeFileSync(join(repo,'site/integration.ts'),"import {foo} from '@kubohiroya/example/host';\nimport '@kubohiroya/example/styles.css';\n");
+ writeFileSync(join(repo,'tests/example.test.ts'),'export {};');
+ git('add','.');git('commit','-m','integration');
+ const inventory=join(root,'inventory.json');
+ node('collect-implementation.ts',repo,inventory);
+ const collected=JSON.parse(readFileSync(inventory,'utf8'));
+ assert.equal(collected.imports.length,2);
+ assert.ok(collected.tests.includes('tests/example.test.ts'));
+ console.log('Version and integration audit fixture passed');
 } finally {rmSync(root,{recursive:true,force:true});}
