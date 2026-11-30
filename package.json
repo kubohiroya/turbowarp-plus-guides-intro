@@ -10,7 +10,9 @@
     "build": "node scripts/build.ts",
     "preview": "node scripts/preview.mjs",
     "matrix:generate": "node scripts/generate-feature-matrix.ts",
-    "matrix:check": "node scripts/generate-feature-matrix.ts --check"
+    "matrix:check": "node scripts/generate-feature-matrix.ts --check",
+    "audit:generate": "npm run matrix:generate && node scripts/generate-audit-report.ts",
+    "audit:check": "npm run matrix:check && node scripts/generate-audit-report.ts --check"
   },
   "dependencies": {
     "@kubohiroya/turbowarp-kamishibai-app": "4.0.39",
